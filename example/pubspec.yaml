@@ -1,0 +1,16 @@
+name: flare_biometric_example
+description: Example app for flare_biometric package.
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flare_biometric:
+    path: ../
+
+flutter:
+  uses-material-design: true
