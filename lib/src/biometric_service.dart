@@ -38,8 +38,6 @@ class FlareBiometric {
   /// Returns [BiometricResult] indicating the outcome
   Future<BiometricResult> authenticate({
     String reason = 'Please authenticate to continue',
-    bool useErrorDialogs = true,
-    bool stickyAuth = true,
   }) async {
     try {
       final available = await isAvailable;
@@ -47,11 +45,6 @@ class FlareBiometric {
 
       final result = await _auth.authenticate(
         localizedReason: reason,
-        options: AuthenticationOptions(
-          useErrorDialogs: useErrorDialogs,
-          stickyAuth: stickyAuth,
-          biometricOnly: true,
-        ),
       );
 
       return result ? BiometricResult.success : BiometricResult.failed;
@@ -61,7 +54,8 @@ class FlareBiometric {
         return BiometricResult.cancelled;
       } else if (msg.contains('lockout')) {
         return BiometricResult.lockedOut;
-      } else if (msg.contains('not_enrolled') || msg.contains('no_biometrics')) {
+      } else if (msg.contains('not_enrolled') ||
+          msg.contains('no_biometrics')) {
         return BiometricResult.notEnrolled;
       }
       return BiometricResult.error;

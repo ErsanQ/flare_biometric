@@ -58,7 +58,6 @@ class _FlareBiometricButtonState extends State<FlareBiometricButton>
 
   _ButtonState _state = _ButtonState.idle;
   FlareBiometricType _biometricType = FlareBiometricType.fingerprint;
-  bool _available = false;
 
   @override
   void initState() {
@@ -106,11 +105,9 @@ class _FlareBiometricButtonState extends State<FlareBiometricButton>
   }
 
   Future<void> _checkBiometrics() async {
-    final available = await FlareBiometric.instance.isAvailable;
     final type = await FlareBiometric.instance.biometricType;
     if (mounted) {
       setState(() {
-        _available = available;
         _biometricType = type;
       });
     }
@@ -183,7 +180,10 @@ class _FlareBiometricButtonState extends State<FlareBiometricButton>
       children: [
         AnimatedBuilder(
           animation: Listenable.merge([
-            _pulseAnim, _scaleAnim, _ringAnim, _resultAnim,
+            _pulseAnim,
+            _scaleAnim,
+            _ringAnim,
+            _resultAnim,
           ]),
           builder: (context, child) {
             return GestureDetector(
@@ -210,8 +210,8 @@ class _FlareBiometricButtonState extends State<FlareBiometricButton>
                             shape: BoxShape.circle,
                             gradient: RadialGradient(
                               colors: [
-                                widget.colors.first.withOpacity(0.2),
-                                widget.colors.first.withOpacity(0.0),
+                                widget.colors.first.withValues(alpha: 0.2),
+                                widget.colors.first.withValues(alpha: 0.0),
                               ],
                             ),
                           ),
@@ -245,11 +245,14 @@ class _FlareBiometricButtonState extends State<FlareBiometricButton>
                             colors: _state == _ButtonState.idle ||
                                     _state == _ButtonState.authenticating
                                 ? widget.colors
-                                : [_stateColor, _stateColor.withOpacity(0.8)],
+                                : [
+                                    _stateColor,
+                                    _stateColor.withValues(alpha: 0.8)
+                                  ],
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: _stateColor.withOpacity(0.5),
+                              color: _stateColor.withValues(alpha: 0.5),
                               blurRadius: 24,
                               spreadRadius: 2,
                             ),
@@ -264,7 +267,6 @@ class _FlareBiometricButtonState extends State<FlareBiometricButton>
             );
           },
         ),
-
         if (widget.showLabel) ...[
           const SizedBox(height: 12),
           AnimatedSwitcher(
@@ -327,7 +329,7 @@ class _SpinningRingPainter extends CustomPainter {
     final radius = size.width / 2 - 3;
 
     final bgPaint = Paint()
-      ..color = color.withOpacity(0.15)
+      ..color = color.withValues(alpha: 0.15)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3;
 

@@ -36,7 +36,7 @@ class ExampleScreen extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text('Elegant biometric auth for Flutter',
-                style: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 14),
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.5), fontSize: 14),
               ),
 
               const SizedBox(height: 48),

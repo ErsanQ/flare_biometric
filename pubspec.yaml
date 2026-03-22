@@ -1,7 +1,9 @@
 name: flare_biometric
 description: Elegant Face ID & Touch ID / Fingerprint authentication for Flutter with beautiful UI components and async/await support.
-version: 1.0.0
+version: 1.0.1
 homepage: https://github.com/ErsanQ/flare_biometric
+repository: https://github.com/ErsanQ/flare_biometric
+issue_tracker: https://github.com/ErsanQ/flare_biometric/issues
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -10,7 +12,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  local_auth: ^2.1.8
+  local_auth: ^3.0.0
 
 dev_dependencies:
   flutter_test:

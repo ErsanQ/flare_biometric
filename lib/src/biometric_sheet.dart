@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'biometric_types.dart';
-import 'biometric_service.dart';
 import 'biometric_button.dart';
 
 /// Shows a beautiful biometric authentication bottom sheet
@@ -74,7 +73,7 @@ class _BiometricSheet extends StatelessWidget {
           const SizedBox(height: 8),
           Text(subtitle,
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 14),
+            style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
           ),
           const SizedBox(height: 40),
 
@@ -97,7 +96,7 @@ class _BiometricSheet extends StatelessWidget {
           TextButton(
             onPressed: () => Navigator.pop(context, BiometricResult.cancelled),
             child: Text('Cancel',
-              style: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 15),
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.5), fontSize: 15),
             ),
           ),
         ],
